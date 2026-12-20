@@ -71,6 +71,8 @@ The assistant acts with the permissions of the user who created the key, never m
 | `attach_media` | Link a media to an entry, as attachment (or as featured media with the plugin featuredMedia) |
 | `detach_media` | Remove the link between a media and an entry |
 | `set_comment_status` | Publish, unpublish or mark as junk a comment (publish permission) |
+| `list_series` | List the series of the blog, or the entries of a serie in reading order (plugin series) |
+| `set_post_series` | Set the series of an entry, replacing its current ones (plugin series) |
 
 Pages need the plugin pages and its permission. A tool relying on a plugin (tags, blogroll, DotclearWatch) is offered
 only if this plugin is installed and enabled, even for plugins distributed with Dotclear.
@@ -109,7 +111,7 @@ and add its own entries statuses with the behavior `ClaudetteMcpAddPostStatus`
 A plugin should provide its own tools, in its own code: see the plugin periodical for an example.
 ClaudetteMcp tools only use Dotclear core and its distributed plugins. The directory `src/ThirdParty`
 holds the support of plugins of other authors, written with these behaviors only, as if these plugins provided it:
-currently the featured media of the plugin featuredMedia.
+currently the featured media of the plugin featuredMedia, and the series of the plugin series.
 
 ## LINKS
 

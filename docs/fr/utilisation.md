@@ -103,7 +103,9 @@ De même, un outil qui dépend d'un plugin (Tags, Blogroll, DotclearWatch) n'est
 et activé, même s'il est livré avec Dotclear.
 Les outils des billets ne voient que les billets et les pages : les billets d'autres types, comme ceux d'un dépôt de
 modules, restent gérés par leur plugin, sauf si ce plugin les ouvre lui-même aux outils.
-D'autres plugins peuvent ajouter leurs propres outils.
+D'autres plugins peuvent ajouter leurs propres outils. ClaudetteMcp en apporte aussi pour quelques plugins d'autres
+auteurs : le média à la une de featuredMedia, et les séries de billets du plugin Series (lister les séries et leurs billets,
+ranger un billet dans une série).
 
 Voici un billet créé par l'assistant, puis publié sur demande :
 

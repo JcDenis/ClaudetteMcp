@@ -92,7 +92,9 @@ Avec une clé en lecture et écriture, en plus :
   (son adresse ne change pas) ;
 * `rename_tag` : renommer un mot-clé sur tous les billets, ou le fusionner avec un autre (administrateur de contenu) ;
 * `set_link` : ajouter ou modifier un lien du blogroll, ou le mettre hors ligne ;
-* `upload_media`, `attach_media` et `detach_media` : téléverser un média et le lier à un billet ;
+* `upload_media`, `attach_media` et `detach_media` : téléverser un média et le lier à un billet. Un fichier SVG
+  (schéma, croquis) peut être envoyé directement en texte, et tout SVG est nettoyé avant d'être enregistré (scripts,
+  réactions aux clics, liens vers d'autres fichiers retirés) : l'assistant est prévenu de ce qui a été retiré ;
 * `update_media` : changer le titre, le texte alternatif, la description d'un média ou le rendre privé ;
 * `set_comment_status` : modérer un commentaire.
 

@@ -1,3 +1,8 @@
+ClaudetteMcp 0.7 - 2026.12.20
+===========================================================
+* [new] Tools list_series and set_post_series for the plugin series
+* [docs] Document the tools for the plugin series
+
 ClaudetteMcp 0.6 - 2026.12.20
 ===========================================================
 * [security] Clean SVG files sent with upload_media (scripts, event handlers, links to other files)

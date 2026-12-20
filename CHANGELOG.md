@@ -1,3 +1,9 @@
+ClaudetteMcp 0.6 - 2026.12.20
+===========================================================
+* [security] Clean SVG files sent with upload_media (scripts, event handlers, links to other files)
+* [new] upload_media accepts a SVG file as plain text
+* [docs] Document SVG files sent with upload_media
+
 ClaudetteMcp 0.5 - 2026.11.23
 ===========================================================
 * [new] Add tool update_media (title, alternate text, description, privacy), list_media gives them too

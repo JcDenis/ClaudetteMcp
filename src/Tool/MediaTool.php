@@ -42,7 +42,7 @@ abstract class MediaTool extends PostTool
             try {
                 $file = App::media()->getFile($id);
             } catch (Exception) {
-                $file = null;
+                // Not found: $file stays null
             }
         }
 

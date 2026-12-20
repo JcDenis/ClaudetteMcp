@@ -211,7 +211,9 @@ Le média à la une n'est ni dans le cœur ni dans un plugin officiel : les outi
 Ils ne connaissent que le type de lien `attachment` de la table `post_media` du cœur, et le behavior
 `ClaudetteMcpAddMediaLink` permet d'en déclarer d'autres. Le répertoire `src/ThirdParty` contient le support
 des plugins tiers, écrit uniquement avec les behaviors de ClaudetteMcp, comme si ces plugins le fournissaient
-eux-mêmes : aujourd'hui le lien `featured` du plugin featuredMedia, déclaré seulement si ce plugin est actif.
+eux-mêmes : le lien `featured` du plugin featuredMedia, et les outils `list_series` et `set_post_series` du plugin series
+(famille `posts`), chacun déclaré seulement si son plugin est actif. Les séries sont des métas `serie`, écrites avec
+`App::meta()` comme les mots-clés, sans appeler les classes du plugin ; dans une série, les billets suivent l'ordre des dates.
 Le jour où un plugin tiers fournit lui-même son support, il suffit de supprimer sa classe de ce répertoire.
 
 Les outils des billets ne voient que les types `post` et `page` (pages avec le plugin officiel et sa permission).

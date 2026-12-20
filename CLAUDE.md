@@ -32,6 +32,8 @@ Required Dotclear and PHP versions: see `_define.php`.
 * `src/McpTools.php`: tools stack.
 * `src/My.php`: module helpers (`My::id()`, settings, permissions).
 * `src/ThirdParty/FeaturedMedia.php`: the plugin featuredMedia (by Franck Paul) links one media to an entry.
+* `src/ThirdParty/Series.php`: the plugin series (by Franck Paul) groups entries in series (meta type `serie`, like tags).
+* `src/ThirdParty/Series/`: tools `list_series` and `set_post_series`, offered only if the plugin series is enabled.
 * `src/ThirdParty/ThirdParty.php`: tools only use Dotclear core and its distributed plugins.
 * `src/Tool/AttachMedia.php`: tool: link a media to an entry.
 * `src/Tool/BlogrollTool.php`: blogroll tools helper (plugin blogroll).

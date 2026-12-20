@@ -26,6 +26,7 @@ Required Dotclear and PHP versions: see `_define.php`.
 * `src/McpMediaLink.php`: a media link type is a way to link a media to an entry (table post_media of Dotclear core).
 * `src/McpMediaLinks.php`: dotclear core only knows the link type "attachment".
 * `src/McpServer.php`: minimal stateless Model Context Protocol server.
+* `src/McpSvgCleaner.php`: a SVG file can carry scripts; only drawing elements and inner links are kept.
 * `src/McpTool.php`: a tool is a function the AI assistant can call.
 * `src/McpToolException.php`: message of this exception is sent to the AI assistant.
 * `src/McpTools.php`: tools stack.

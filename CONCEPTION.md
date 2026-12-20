@@ -272,6 +272,15 @@ Règles :
 * `upload_media` reçoit le fichier en base64, ne remplace jamais un fichier existant et laisse le cœur refuser
   les types interdits (`media_exclusion`). Pas d'envoi depuis une adresse web : le serveur irait chercher
   une adresse choisie par l'assistant, y compris sur le réseau interne.
+* `upload_media` reçoit aussi un SVG en texte brut (`text`), et seulement un SVG : l'assistant peut alors envoyer
+  un fichier qu'il a écrit sans le recopier en base64, que certains clients refusent de transmettre depuis un fichier.
+  Tout SVG, en texte ou en base64, passe par `McpSvgCleaner` avant d'être enregistré : ouvert depuis la médiathèque,
+  un SVG s'exécute sur le domaine du blog (XSS). Le nettoyage refuse un document avec `DOCTYPE` ou `ENTITY` (XXE,
+  « billion laughs »), lit le XML sans réseau ni substitution d'entités, ne garde qu'une liste blanche d'éléments et
+  d'attributs de dessin (pas de `script`, `foreignObject`, `image`, animations, `feImage`, attributs `on…` ; un lien `a` est retiré mais son dessin est gardé),
+  ne garde que les liens internes (`href` et `url()` commençant par `#`) et retire commentaires et instructions de
+  traitement. La réponse de l'outil dit ce qui a été retiré. Le SVG compressé (`svgz`) est refusé. Le cœur, lui,
+  accepte les SVG déposés depuis l'admin sans les nettoyer.
 * En contexte public le cœur ne donne que les commentaires publiés : `list_comments` fait sa propre requête,
   avec la règle de l'admin (tous pour un administrateur de contenu, ceux de ses billets sinon).
 * Les adresses email et IP des visiteurs ne sont jamais transmises à l'assistant.

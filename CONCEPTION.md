@@ -283,6 +283,26 @@ Règles :
   ne garde que les liens internes (`href` et `url()` commençant par `#`) et retire commentaires et instructions de
   traitement. La réponse de l'outil dit ce qui a été retiré. Le SVG compressé (`svgz`) est refusé. Le cœur, lui,
   accepte les SVG déposés depuis l'admin sans les nettoyer.
+* Envoi en deux temps (après la 0.7, outil `create_media_upload`) : `upload_media` oblige l'assistant à recopier le
+  fichier en base64 dans l'appel de l'outil, et certains clients refusent de le faire depuis un fichier (Claude, par
+  exemple, ne transmet pas par référence un contenu encodé). Un assistant qui sait envoyer lui-même une requête web
+  (depuis son espace de travail) demande donc à l'outil une adresse et un ticket, puis envoie le fichier brut dans le
+  corps d'un POST à l'endpoint `mcpupload` d'ApiServer, ticket dans l'en-tête `X-Upload-Ticket` (jamais dans l'adresse,
+  pour qu'il n'apparaisse pas dans les journaux du serveur web). Toujours pas d'envoi depuis une adresse web : c'est
+  l'assistant qui envoie, le serveur ne va rien chercher.
+  * Le ticket est aléatoire (256 bits), stocké haché dans la table `credential` (type `ClaudetteMcpUpload`, sans
+    changer sa structure), lié à l'utilisateur, au blog, au dossier, au nom du fichier et à la clé qui l'a créé.
+  * Valable une seule fois (supprimé dès la requête, même si elle échoue) et 10 minutes. Les tickets expirés du blog
+    sont supprimés à chaque création.
+  * À la réception, la clé doit toujours être valide (ni révoquée ni expirée), en lecture et écriture, avec la famille
+    `media`, et l'utilisateur avoir toujours la permission media : révoquer une clé rend ses tickets inutiles.
+  * Mêmes contrôles qu'`upload_media` (code commun `MediaTool::store()`) : nettoyage des SVG, jamais de remplacement,
+    types refusés par le cœur, taille maximale d'envoi de Dotclear.
+  * Deux requêtes simultanées avec le même ticket pourraient passer la lecture avant la suppression : la seconde bute
+    alors sur le nom de fichier déjà pris. Risque accepté.
+  * Post-quantique : seul un ticket aléatoire est comparé par son empreinte SHA-256, sans signature ni échange de
+    clés ; 256 bits gardent une marge confortable, et le ticket ne vit que 10 minutes. Le transport est le HTTPS du serveur.
+  * La table `credential` reçoit un deuxième type de lignes, à supprimer aussi à la désinstallation (reste à faire, comme pour les clés).
 * En contexte public le cœur ne donne que les commentaires publiés : `list_comments` fait sa propre requête,
   avec la règle de l'admin (tous pour un administrateur de contenu, ceux de ses billets sinon).
 * Les adresses email et IP des visiteurs ne sont jamais transmises à l'assistant.

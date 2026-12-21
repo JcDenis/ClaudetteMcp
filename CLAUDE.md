@@ -27,6 +27,9 @@ Required Dotclear and PHP versions: see `_define.php`.
 * `src/McpMediaLinks.php`: dotclear core only knows the link type "attachment".
 * `src/McpServer.php`: minimal stateless Model Context Protocol server.
 * `src/McpSvgCleaner.php`: a SVG file can carry scripts; only drawing elements and inner links are kept.
+* `src/McpUpload.php`: upload ticket descriptor.
+* `src/McpUploadEndpoint.php`: upload endpoint `mcpupload`: one file in the raw body of a POST, with a ticket (header `X-Upload-Ticket`).
+* `src/McpUploads.php`: upload tickets are stored in core credential table (type `ClaudetteMcpUpload`), valid once, 10 minutes.
 * `src/McpTool.php`: a tool is a function the AI assistant can call.
 * `src/McpToolException.php`: message of this exception is sent to the AI assistant.
 * `src/McpTools.php`: tools stack.
@@ -39,6 +42,7 @@ Required Dotclear and PHP versions: see `_define.php`.
 * `src/Tool/BlogrollTool.php`: blogroll tools helper (plugin blogroll).
 * `src/Tool/CommentTool.php`: in frontend context Dotclear only gives published comments.
 * `src/Tool/CreateCategory.php`: tool: create a category.
+* `src/Tool/CreateMediaUpload.php`: tool: create an upload ticket, and save the file received by the upload endpoint.
 * `src/Tool/CreatePost.php`: tool: create an entry.
 * `src/Tool/DetachMedia.php`: tool: unlink a media from an entry.
 * `src/Tool/GetBlog.php`: tool: get blog information.
@@ -50,7 +54,7 @@ Required Dotclear and PHP versions: see `_define.php`.
 * `src/Tool/ListMedia.php`: tool: list media.
 * `src/Tool/ListPosts.php`: tool: list entries.
 * `src/Tool/ListTags.php`: tool: list tags.
-* `src/Tool/MediaTool.php`: media tools helper.
+* `src/Tool/MediaTool.php`: media tools helper, `store()` saves a new file for both ways of upload.
 * `src/Tool/PostTool.php`: entries tools helper.
 * `src/Tool/RenameTag.php`: tool: rename or merge a tag.
 * `src/Tool/SetCommentStatus.php`: tool: change the status of a comment.

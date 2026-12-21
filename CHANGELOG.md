@@ -1,3 +1,7 @@
+ClaudetteMcp 0.9 - 2026.12.21
+===========================================================
+* [fix] Describe entry dates in the timezone of the entry, as in the blog administration
+
 ClaudetteMcp 0.8 - 2026.12.21
 ===========================================================
 * [refactor] Share the saving of a new media between upload tools

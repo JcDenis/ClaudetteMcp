@@ -22,7 +22,7 @@ $this->registerModule(
     'Claudette MCP',
     'Connect an AI assistant to your blog through MCP',
     'Jean-Christian Paul Denis and Contributors',
-    '0.8',
+    '0.9',
     [
         'requires' => [
             ['php', '8.3'],
@@ -34,6 +34,6 @@ $this->registerModule(
         'support'     => 'https://github.com/JcDenis/' . $this->id . '/issues',
         'details'     => 'https://github.com/JcDenis/' . $this->id . '/blob/master/README.md',
         'repository'  => 'https://raw.githubusercontent.com/JcDenis/' . $this->id . '/master/dcstore.xml',
-        'date'        => '2026-12-21T17:22:37+00:00',
+        'date'        => '2026-12-21T17:56:30+00:00',
     ]
 );

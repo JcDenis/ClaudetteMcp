@@ -67,6 +67,7 @@ The assistant acts with the permissions of the user who created the key, never m
 | `rename_tag` | Rename a tag on all posts (and entries types open to tools), or merge it into another one (plugin tags, content administrator) |
 | `set_link` | Add or update a blogroll link or category, put it offline (plugin blogroll and its permission) |
 | `upload_media` | Add a file to the media library, never replacing one; a SVG file can be sent as plain text and is always cleaned (scripts, event handlers, links to other files removed) (media permission) |
+| `create_media_upload` | For an assistant that can send HTTP requests itself (from a shell): get an address and a ticket valid once for a few minutes, then send the file in the body of a POST request instead of copying it base64 encoded; same checks as `upload_media` (media permission) |
 | `update_media` | Change the title, alternate text, description or privacy of a media (owner or media administrator) |
 | `attach_media` | Link a media to an entry, as attachment (or as featured media with the plugin featuredMedia) |
 | `detach_media` | Remove the link between a media and an entry |

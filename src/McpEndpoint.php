@@ -35,6 +35,19 @@ class McpEndpoint extends ApiServerEndpoint
     private ?McpKey $key = null;
 
     /**
+     * The access key of the current call, for tools that need it.
+     */
+    private static ?McpKey $current = null;
+
+    /**
+     * Get the access key of the current call, null if there is no valid key.
+     */
+    public static function currentKey(): ?McpKey
+    {
+        return self::$current;
+    }
+
+    /**
      * Only POST method is supported (no SSE stream).
      */
     protected function checkEndpoint(): void
@@ -73,7 +86,8 @@ class McpEndpoint extends ApiServerEndpoint
         // Without a valid key (wrong, expired, sent the wrong way, user without permission) the call is anonymous:
         // the server only answers to the handshake, which clients use to check the address before sending the key.
         if ($key instanceof McpKey && $this->setVerifiedUser($key->user)) {
-            $this->key = $key;
+            $this->key     = $key;
+            self::$current = $key;
         } else {
             $this->setVerifiedUser('');
         }

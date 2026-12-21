@@ -39,6 +39,7 @@ class McpTools
             new Tool\CreateCategory(),
             new Tool\UpdateCategory(),
             new Tool\UploadMedia(),
+            new Tool\CreateMediaUpload(),
             new Tool\UpdateMedia(),
             new Tool\AttachMedia(),
             new Tool\DetachMedia(),

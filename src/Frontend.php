@@ -30,9 +30,10 @@ class Frontend
             return false;
         }
 
-        // Register MCP endpoint to API server
+        // Register MCP and upload endpoints to API server
         App::behavior()->addBehavior('ApiServerAddEndpoint', function (ArrayObject $endpoints): void {
             $endpoints->append(McpEndpoint::class);
+            $endpoints->append(McpUploadEndpoint::class);
         });
 
         // Support of third party plugins, through ClaudetteMcp behaviors

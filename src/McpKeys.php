@@ -99,6 +99,25 @@ class McpKeys
     }
 
     /**
+     * Find a key on current blog by its hash.
+     *
+     * Expired keys are not returned.
+     *
+     * @param   string  $hash   The key hash
+     */
+    public static function get(string $hash): ?McpKey
+    {
+        if (!self::isKey($hash)) {
+            return null;
+        }
+
+        $keys = self::search(['credential_value' => $hash]);
+        $key  = $keys[0] ?? null;
+
+        return $key instanceof McpKey && !$key->isExpired() ? $key : null;
+    }
+
+    /**
      * Get keys of current user on current blog.
      *
      * @return  array<int, McpKey>

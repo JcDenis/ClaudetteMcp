@@ -95,6 +95,11 @@ Avec une clé en lecture et écriture, en plus :
 * `upload_media`, `attach_media` et `detach_media` : téléverser un média et le lier à un billet. Un fichier SVG
   (schéma, croquis) peut être envoyé directement en texte, et tout SVG est nettoyé avant d'être enregistré (scripts,
   réactions aux clics, liens vers d'autres fichiers retirés) : l'assistant est prévenu de ce qui a été retiré ;
+* `create_media_upload` : envoyer une image ou un autre fichier sans le recopier dans la conversation. Certains
+  assistants (Claude avec son espace de travail, par exemple) savent envoyer eux-mêmes une requête web : l'outil leur
+  donne une adresse et un ticket, valable une seule fois, pendant 10 minutes, pour ce seul nom de fichier et ce dossier.
+  L'assistant envoie alors le fichier directement au blog. Les contrôles sont les mêmes qu'avec `upload_media`.
+  Si la clé est révoquée entre-temps, le ticket ne sert plus à rien ;
 * `update_media` : changer le titre, le texte alternatif, la description d'un média ou le rendre privé ;
 * `set_comment_status` : modérer un commentaire.
 

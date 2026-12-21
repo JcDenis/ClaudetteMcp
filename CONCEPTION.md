@@ -205,7 +205,9 @@ Règles :
   le HTML n'en a pas besoin et le wiki est enregistré par l'outil comme le fait dcLegacyEditor. Un billet dans un autre
   format (markdown, …) est refusé en écriture.
 * Les mots-clés sont écrits directement avec `App::meta()`, le plugin tags ne les gérant que depuis le formulaire de l'admin.
-* Les dates sont dans le fuseau de l'utilisateur, comme dans l'admin.
+* Les dates sont dans le fuseau du billet, comme dans l'admin : un nouveau billet prend le fuseau de l'utilisateur,
+  un billet existant garde celui de sa création (le cœur ne change jamais `post_tz` à la modification), même si
+  l'utilisateur a changé de fuseau depuis. `get_post` donne ce fuseau, et la publication programmée le suit.
 
 Le média à la une n'est ni dans le cœur ni dans un plugin officiel : les outils n'en parlent pas.
 Ils ne connaissent que le type de lien `attachment` de la table `post_media` du cœur, et le behavior

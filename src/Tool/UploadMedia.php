@@ -4,11 +4,7 @@ declare(strict_types=1);
 
 namespace Dotclear\Plugin\ClaudetteMcp\Tool;
 
-use Dotclear\App;
-use Dotclear\Helper\File\Files;
-use Dotclear\Plugin\ClaudetteMcp\McpSvgCleaner;
 use Dotclear\Plugin\ClaudetteMcp\McpToolException;
-use Exception;
 
 /**
  * @brief       ClaudetteMcp tool: upload a media.
@@ -112,46 +108,6 @@ class UploadMedia extends MediaTool
             }
         }
 
-        // A SVG file is cleaned, whatever the way it was sent
-        $removed = [];
-        if ($ext === 'svg') {
-            $cleaner = new McpSvgCleaner();
-            $bits    = $cleaner->clean($bits);
-            $removed = $cleaner->removed();
-        }
-
-        if (strlen($bits) > App::config()->maxUploadSize()) {
-            throw new McpToolException(sprintf('The file is too big, the limit is %d bytes', App::config()->maxUploadSize()));
-        }
-
-        try {
-            App::media()->chdir($dir);
-            App::media()->getDir();
-        } catch (Exception) {
-            throw new McpToolException('Directory not found, see list_media');
-        }
-
-        // Same name as the one the media library will use
-        $name = Files::tidyFileName($name);
-        if ($name === '' || file_exists(App::media()->getPwd() . '/' . $name)) {
-            throw new McpToolException(sprintf('A file named "%s" already exists in this directory, choose another name', $name));
-        }
-
-        try {
-            $id = (int) App::media()->uploadBits($name, $bits);
-        } catch (Exception) {
-            $id = 0;
-        }
-
-        if ($id < 1) {
-            throw new McpToolException('The blog refused this file: its type is not allowed or the directory is not writable');
-        }
-
-        $res = $this->describeFile($this->file($id));
-        if ($ext === 'svg') {
-            $res['cleaned'] = $removed === [] ? 'nothing removed' : 'removed: ' . implode(', ', $removed);
-        }
-
-        return $res;
+        return $this->store($name, $dir, $bits);
     }
 }

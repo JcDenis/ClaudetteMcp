@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace Dotclear\Plugin\ClaudetteMcp\Tool;
 
 use Dotclear\App;
+use Dotclear\Helper\File\Files;
 use Dotclear\Helper\File\MediaFile;
 use Dotclear\Helper\Html\Html;
+use Dotclear\Plugin\ClaudetteMcp\McpSvgCleaner;
 use Dotclear\Plugin\ClaudetteMcp\McpToolException;
 use Exception;
 use SimpleXMLElement;
@@ -51,6 +53,94 @@ abstract class MediaTool extends PostTool
         }
 
         return $file;
+    }
+
+    /**
+     * Check the name and the directory of a new file of the media library.
+     *
+     * @param   string  $name   The file name, without directory
+     * @param   string  $dir    The directory, relative to the media library root
+     *
+     * @throws  McpToolException    If the name or the directory can not be used
+     *
+     * @return  string  The file name the media library will use
+     */
+    protected function newFileName(string $name, string $dir): string
+    {
+        if ($name === '' || str_contains($name, '/') || str_contains($name, '\\')) {
+            throw new McpToolException('A file needs a name without directory');
+        }
+
+        if (strtolower(pathinfo($name, PATHINFO_EXTENSION)) === 'svgz') {
+            throw new McpToolException('A compressed SVG file (svgz) can not be checked, send it as a plain SVG file');
+        }
+
+        try {
+            App::media()->chdir($dir);
+            App::media()->getDir();
+        } catch (Exception) {
+            throw new McpToolException('Directory not found, see list_media');
+        }
+
+        // Same name as the one the media library will use
+        $name = Files::tidyFileName($name);
+        if ($name === '' || file_exists(App::media()->getPwd() . '/' . $name)) {
+            throw new McpToolException(sprintf('A file named "%s" already exists in this directory, choose another name', $name));
+        }
+
+        return $name;
+    }
+
+    /**
+     * Save a new file in the media library.
+     *
+     * A SVG file is cleaned first. An existing file is never replaced.
+     *
+     * @param   string  $name   The file name, without directory
+     * @param   string  $dir    The directory, relative to the media library root
+     * @param   string  $bits   The file content
+     *
+     * @throws  McpToolException    If the file can not be saved
+     *
+     * @return  array<string, mixed>    The file description
+     */
+    protected function store(string $name, string $dir, string $bits): array
+    {
+        $name = $this->newFileName($name, $dir);
+        $ext  = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+
+        if ($bits === '') {
+            throw new McpToolException('The file content is empty');
+        }
+
+        // A SVG file is cleaned, whatever the way it was sent
+        $removed = [];
+        if ($ext === 'svg') {
+            $cleaner = new McpSvgCleaner();
+            $bits    = $cleaner->clean($bits);
+            $removed = $cleaner->removed();
+        }
+
+        if (strlen($bits) > App::config()->maxUploadSize()) {
+            throw new McpToolException(sprintf('The file is too big, the limit is %d bytes', App::config()->maxUploadSize()));
+        }
+
+        try {
+            $id = (int) App::media()->uploadBits($name, $bits);
+        } catch (Exception) {
+            $id = 0;
+        }
+
+        if ($id < 1) {
+            throw new McpToolException('The blog refused this file: its type is not allowed or the directory is not writable');
+        }
+
+        $res = $this->describeFile($this->file($id));
+        if ($ext === 'svg') {
+            $res['cleaned'] = $removed === [] ? 'nothing removed' : 'removed: ' . implode(', ', $removed);
+        }
+
+        return $res;
     }
 
     /**

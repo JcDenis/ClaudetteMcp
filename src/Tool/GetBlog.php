@@ -34,7 +34,7 @@ class GetBlog extends McpTool
     public function description(): string
     {
         return 'Get information about the blog (name, URL, language, timezone) and about what the user is allowed to do on it. ' .
-            'Dates of entries are in the timezone of their author.';
+            'Dates of entries are in their own timezone: the timezone of their author when they were created (see get_post).';
     }
 
     public function call(array $args): array

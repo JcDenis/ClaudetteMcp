@@ -277,7 +277,9 @@ abstract class PostTool extends McpTool
             ],
             'date' => [
                 'type'        => 'string',
-                'description' => 'The entry date as "YYYY-MM-DD HH:MM", in the timezone of the user (see get_blog).',
+                'description' => 'The entry date as "YYYY-MM-DD HH:MM", in the timezone of the entry, as in the blog administration: ' .
+                    'a new entry takes the timezone of the user (see get_blog), an existing entry keeps the one it was created with (see get_post), ' .
+                    'even if the user changed timezone since.',
             ],
             'lang' => [
                 'type'        => 'string',

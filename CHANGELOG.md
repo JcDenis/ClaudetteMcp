@@ -1,3 +1,9 @@
+ClaudetteMcp 0.8 - 2026.12.21
+===========================================================
+* [refactor] Share the saving of a new media between upload tools
+* [new] Add tool create_media_upload and endpoint mcpupload, to send a file outside of MCP with a ticket valid once
+* [docs] Document the tool create_media_upload
+
 ClaudetteMcp 0.7 - 2026.12.20
 ===========================================================
 * [new] Tools list_series and set_post_series for the plugin series

@@ -132,7 +132,7 @@ Une clé expirée cesse aussi de fonctionner.
 ## Sécurité
 
 * Une clé ne donne jamais plus que vos permissions Dotclear.
-* La clé n'est conservée que sous forme chiffrée : personne ne peut la relire.
+* La clé elle-même n'est pas conservée : le blog ne garde que son empreinte (SHA-256), qui permet de la reconnaître mais pas de la retrouver.
 * Toute personne qui connaît la clé peut agir sur le blog avec vos permissions. Gardez-la secrète.
 * Préférez l'en-tête de requête : dans l'adresse, la clé peut se retrouver dans les journaux du serveur web.
 * Sans clé valide, le serveur ne répond qu'aux demandes d'initialisation.
